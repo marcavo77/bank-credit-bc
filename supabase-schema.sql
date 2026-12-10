@@ -583,3 +583,10 @@ BEGIN
     (SELECT COUNT(*) FROM public.messages WHERE created_at < NOW() - INTERVAL '6 months')::BIGINT;
 END;
 $$;
+
+
+-- Permissions pour Supabase (anon, authenticated, service_role)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO anon, authenticated, service_role;
