@@ -12,7 +12,7 @@ const Hero: React.FC = () => {
       id: 1,
       title: t('hero.slide1.title'),
       subtitle: t('hero.slide1.subtitle'),
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80",
+      image: "/images/hero-bank-1.jpg",
       cta: t('hero.slide1.cta'),
       action: () => setView('REGISTER')
     },
@@ -20,7 +20,7 @@ const Hero: React.FC = () => {
       id: 2,
       title: t('hero.slide2.title'),
       subtitle: t('hero.slide2.subtitle'),
-      image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80",
+      image: "/images/hero-bank-2.jpg",
       cta: t('hero.slide2.cta'),
       action: () => setView('SERVICES')
     },
@@ -28,7 +28,7 @@ const Hero: React.FC = () => {
       id: 3,
       title: t('hero.slide3.title'),
       subtitle: t('hero.slide3.subtitle'),
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80",
+      image: "/images/hero-bank-3.jpg",
       cta: t('hero.slide3.cta'),
       action: () => setView('REGISTER')
     }
@@ -54,12 +54,12 @@ const Hero: React.FC = () => {
             index === currentSlide ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          {/* Background Image with Overlay */}
-          <div className="absolute inset-0 bg-black/60 z-10" />
+          {/* Background Image with Balanced Banking Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#060d26]/65 via-[#060d26]/45 to-[#060d26]/80 z-10" />
           <img
             src={slide.image}
             alt={slide.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-center"
           />
           
           {/* Content - pb-12 adds padding bottom to shift center slightly up */}
