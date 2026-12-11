@@ -22,34 +22,57 @@ export const BankCreditLionIcon: React.FC<{ size?: number | string; className?: 
     >
       <defs>
         <linearGradient id="bcLogoOrange" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FF7A1A" />
-          <stop offset="55%" stopColor="#FF6200" />
-          <stop offset="100%" stopColor="#EA580C" />
-        </linearGradient>
-        <linearGradient id="bcLogoNavy" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#0A194E" />
-          <stop offset="100%" stopColor="#050B24" />
+          <stop offset="0%" stopColor="#FF7315" />
+          <stop offset="100%" stopColor="#FF5500" />
         </linearGradient>
       </defs>
 
-      <rect width="100" height="100" rx="24" fill="url(#bcLogoOrange)" />
-      <rect width="94" height="94" x="3" y="3" rx="21" fill="none" stroke="rgba(255, 255, 255, 0.28)" strokeWidth="2" />
+      {/* Vibrant Orange Rounded Square */}
+      <rect x="2" y="2" width="96" height="96" rx="22" fill="url(#bcLogoOrange)" />
 
+      {/* Outer Beveled Shield Mane Outline */}
       <path
-        d="M50 14 L61 20 L73 19 L77 31 L85 40 L80 53 L82 65 L71 73 L64 84 L50 86 L36 84 L29 73 L18 65 L20 53 L15 40 L23 31 L27 19 L39 20 Z"
+        d="M50 13 L69 18 L81 30 L81 49 L73 68 L50 86 L27 68 L19 49 L19 30 L31 18 Z"
         fill="none"
         stroke="#FFFFFF"
-        strokeWidth="4.5"
+        strokeWidth="3.8"
         strokeLinejoin="round"
+        strokeLinecap="round"
       />
+
+      {/* Faceted Geometric Mane Spokes & Bridges */}
+      <g stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <line x1="50" y1="13" x2="50" y2="27" />
+        <line x1="31" y1="18" x2="39" y2="29" />
+        <line x1="69" y1="18" x2="61" y2="29" />
+        <line x1="19" y1="30" x2="33" y2="36" />
+        <line x1="81" y1="30" x2="67" y2="36" />
+        <line x1="19" y1="49" x2="32" y2="49" />
+        <line x1="81" y1="49" x2="68" y2="49" />
+        <line x1="27" y1="68" x2="40" y2="63" />
+        <line x1="73" y1="68" x2="60" y2="63" />
+        <line x1="50" y1="86" x2="50" y2="73" />
+        <polyline points="35,23 50,20 65,23" />
+        <polyline points="24,39 24,58 36,69 50,79 64,69 76,58 76,39" />
+      </g>
+
+      {/* Solid White Lion Face Silhouette */}
       <path
-        d="M35 34 L50 28 L65 34 L68 50 L61 66 L50 74 L39 66 L32 50 Z"
+        d="M50 28 C53.5 28 56.5 26 60 27.5 C63.5 26 68 27.5 69.5 31 C71 34 69 38 68 40 C70 44 69.5 50 66 55 C63 60 60 66 55.5 71 C53 74 47 74 44.5 71 C40 66 37 60 34 55 C30.5 50 30 44 32 40 C31 38 29 34 30.5 31 C32 27.5 36.5 26 40 27.5 C43.5 26 46.5 28 50 28 Z"
         fill="#FFFFFF"
       />
-      <path d="M38 44 L45 46 L42 49 Z" fill="url(#bcLogoNavy)" />
-      <path d="M62 44 L55 46 L58 49 Z" fill="url(#bcLogoNavy)" />
-      <path d="M46 55 L54 55 L50 61 Z" fill="url(#bcLogoNavy)" />
-      <path d="M44 65 Q50 69 56 65" fill="none" stroke="url(#bcLogoNavy)" strokeWidth="2.5" strokeLinecap="round" />
+
+      {/* Sculpted Facial Features (Orange Cutouts) */}
+      <path d="M34.5 40.5 L47 43.8 L45.5 46.5 L36.5 44.5 Z" fill="#FF6200" />
+      <path d="M65.5 40.5 L53 43.8 L54.5 46.5 L63.5 44.5 Z" fill="#FF6200" />
+      <path d="M48 43.5 L52 43.5 L52 54 L57 54.5 L50 62 L43 54.5 L48 54 Z" fill="#FF6200" />
+      <path
+        d="M50 61.5 L50 66 M44.5 66.2 Q50 69.2 55.5 66.2 M47.5 70.2 Q50 71.8 52.5 70.2"
+        fill="none"
+        stroke="#FF6200"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
     </svg>
   );
 };
@@ -62,10 +85,10 @@ export const Logo: React.FC<LogoProps> = ({
   onClick
 }) => {
   const sizeMap = {
-    sm: { icon: 28, text: 'text-base sm:text-lg', subtext: 'text-[8px]' },
-    md: { icon: 38, text: 'text-lg sm:text-xl', subtext: 'text-[9px]' },
-    lg: { icon: 48, text: 'text-2xl', subtext: 'text-[10px]' },
-    xl: { icon: 64, text: 'text-3xl sm:text-4xl', subtext: 'text-xs' }
+    sm: { icon: 28, text: 'text-base sm:text-lg', badge: 'text-sm px-1.5 py-0.5 rounded', subtext: 'text-[8px]' },
+    md: { icon: 38, text: 'text-lg sm:text-xl', badge: 'text-base sm:text-lg px-2 py-0.5 rounded-md', subtext: 'text-[9px]' },
+    lg: { icon: 48, text: 'text-2xl', badge: 'text-xl px-2.5 py-0.5 rounded-lg', subtext: 'text-[10px]' },
+    xl: { icon: 64, text: 'text-3xl sm:text-4xl', badge: 'text-2xl sm:text-3xl px-3 py-1 rounded-xl', subtext: 'text-xs' }
   };
 
   const currentSize = sizeMap[size];
@@ -81,10 +104,10 @@ export const Logo: React.FC<LogoProps> = ({
         <div className="flex flex-col leading-none">
           <div className="flex items-center tracking-wider font-sans">
             <span className={`${currentSize.text} font-black text-white`}>BANK CREDIT</span>
-            <span className={`${currentSize.text} font-black text-[#FF6200] ml-1.5 px-1.5 py-0.5 rounded bg-[#FF6200]/15 border border-[#FF6200]/40`}>BC</span>
+            <span className={`${currentSize.badge} font-black bg-[#FF6200] text-white ml-2 shadow-sm shadow-orange-500/40 leading-none`}>BC</span>
           </div>
           {showTagline && (
-            <span className={`${currentSize.subtext} font-semibold uppercase tracking-[0.25em] text-orange-400/90 mt-1`}>
+            <span className={`${currentSize.subtext} font-semibold uppercase tracking-[0.25em] text-orange-400/90 mt-1.5`}>
               The Future of Banking
             </span>
           )}
