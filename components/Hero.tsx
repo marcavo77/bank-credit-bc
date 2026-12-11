@@ -12,12 +12,20 @@ const Hero: React.FC = () => {
       id: 1,
       title: t('hero.slide1.title'),
       subtitle: t('hero.slide1.subtitle'),
-      image: "/images/hero-bank-1.jpg",
+      image: "/images/hero-bank-building.jpg",
       cta: t('hero.slide1.cta'),
       action: () => setView('REGISTER')
     },
     {
       id: 2,
+      title: t('hero.slide4.title'),
+      subtitle: t('hero.slide4.subtitle'),
+      image: "/images/hero-bank-1.jpg",
+      cta: t('hero.slide4.cta'),
+      action: () => setView('CONTACT')
+    },
+    {
+      id: 3,
       title: t('hero.slide2.title'),
       subtitle: t('hero.slide2.subtitle'),
       image: "/images/hero-bank-2.jpg",
@@ -25,7 +33,7 @@ const Hero: React.FC = () => {
       action: () => setView('SERVICES')
     },
     {
-      id: 3,
+      id: 4,
       title: t('hero.slide3.title'),
       subtitle: t('hero.slide3.subtitle'),
       image: "/images/hero-bank-3.jpg",
@@ -55,7 +63,7 @@ const Hero: React.FC = () => {
           }`}
         >
           {/* Background Image with Balanced Banking Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#060d26]/65 via-[#060d26]/45 to-[#060d26]/80 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#060d26]/55 via-[#060d26]/40 to-[#060d26]/75 z-10" />
           <img
             src={slide.image}
             alt={slide.title}
@@ -64,10 +72,10 @@ const Hero: React.FC = () => {
           
           {/* Content - pb-12 adds padding bottom to shift center slightly up */}
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-8 pb-12 md:pb-16">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-5 md:mb-6 tracking-tight animate-fade-in-up leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-5 md:mb-6 tracking-tight animate-fade-in-up leading-tight drop-shadow-lg">
               {slide.title}
             </h1>
-            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 mb-6 sm:mb-7 md:mb-8 max-w-xl sm:max-w-2xl mx-auto px-2 sm:px-0 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-100 mb-6 sm:mb-7 md:mb-8 max-w-xl sm:max-w-2xl mx-auto px-2 sm:px-0 leading-relaxed drop-shadow-md">
               {slide.subtitle}
             </p>
             <button
