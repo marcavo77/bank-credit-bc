@@ -19,7 +19,9 @@ import {
   Lock,
   Heart,
   Handshake,
-  GraduationCap
+  GraduationCap,
+  Building2,
+  Headphones
 } from 'lucide-react';
 
 const LandingPage: React.FC = () => {
@@ -143,6 +145,117 @@ const LandingPage: React.FC = () => {
             >
               {t('features.cta')} <ArrowRight className="h-4 w-4" />
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Corporate Headquarters Section */}
+      <section className="py-24 px-4 bg-[#060d26] relative overflow-hidden border-t border-slate-800/80">
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-orange-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-600/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            {/* Left: Headquarters Architectural Visual */}
+            <div className="lg:col-span-7 relative group">
+              <div className="relative rounded-3xl overflow-hidden border border-white/15 shadow-[0_25px_70px_-15px_rgba(255,98,0,0.22)] bg-slate-900">
+                <img
+                  src="/images/hero-bank-building.jpg"
+                  alt="Bank credit BC Headquarters"
+                  className="w-full h-[360px] sm:h-[440px] lg:h-[500px] object-cover object-center group-hover:scale-[1.03] transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#060d26]/90 via-transparent to-transparent"></div>
+
+                {/* Top Floating Compliance Pill */}
+                <div className="absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#060d26]/80 backdrop-blur-md border border-orange-500/40 shadow-lg">
+                  <ShieldCheck className="h-4 w-4 text-[#FF6200]" />
+                  <span className="text-xs font-semibold text-white tracking-wide">{t('hq.statBadge')}</span>
+                </div>
+
+                {/* Bottom Architectural Caption Card */}
+                <div className="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#0A194E]/80 backdrop-blur-md border border-white/15">
+                  <div className="flex items-center gap-3">
+                    <BankCreditLionIcon size={36} />
+                    <div>
+                      <div className="text-white font-bold text-sm sm:text-base tracking-wide">BANK CREDIT BC</div>
+                      <div className="text-orange-300 text-xs">{t('hq.caption')}</div>
+                    </div>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-mono text-gray-300 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 self-start sm:self-center">
+                    <span>SEPA</span>
+                    <span className="text-[#FF6200]">•</span>
+                    <span>SWIFT</span>
+                    <span className="text-[#FF6200]">•</span>
+                    <span>ISO 27001</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Institutional Description & Pillars */}
+            <div className="lg:col-span-5 space-y-7">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/15 border border-orange-500/35 text-orange-400 text-xs font-bold uppercase tracking-widest">
+                <Building2 className="h-4 w-4" />
+                <span>{t('hq.badge')}</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight">
+                {t('hq.title')}{' '}
+                <span className="text-[#FF6200]">{t('hq.titleHighlight')}</span>
+              </h2>
+
+              <p className="text-gray-300 text-base sm:text-lg leading-relaxed">
+                {t('hq.desc')}
+              </p>
+
+              <div className="space-y-4 pt-2">
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-orange-500/40 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-[#FF6200] flex items-center justify-center shrink-0">
+                    <ShieldCheck className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-sm sm:text-base mb-1">{t('hq.point1.title')}</h3>
+                    <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">{t('hq.point1.desc')}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-orange-500/40 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-[#FF6200] flex items-center justify-center shrink-0">
+                    <Globe className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-sm sm:text-base mb-1">{t('hq.point2.title')}</h3>
+                    <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">{t('hq.point2.desc')}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-orange-500/40 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-[#FF6200] flex items-center justify-center shrink-0">
+                    <Headphones className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-sm sm:text-base mb-1">{t('hq.point3.title')}</h3>
+                    <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">{t('hq.point3.desc')}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  onClick={() => setView('REGISTER')}
+                  className="px-6 py-3.5 rounded-xl bg-[#FF6200] hover:bg-orange-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-orange-500/25 flex items-center gap-2 transition-all"
+                >
+                  {t('hq.ctaPrimary')}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  onClick={() => setView('ABOUT')}
+                  className="px-6 py-3.5 rounded-xl border border-white/15 hover:border-orange-500/50 text-gray-200 hover:text-white font-semibold text-sm sm:text-base transition-all"
+                >
+                  {t('hq.ctaSecondary')}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
