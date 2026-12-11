@@ -8,9 +8,9 @@ export interface Language {
 }
 
 export const LANGUAGES: Language[] = [
+  { code: 'es', name: 'Español', flag: '🇪🇸' },
   { code: 'fr', name: 'Français', flag: '🇫🇷' },
   { code: 'en', name: 'English', flag: '🇺🇸' },
-  { code: 'es', name: 'Español', flag: '🇪🇸' },
   { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
   { code: 'it', name: 'Italiano', flag: '🇮🇹' },
   { code: 'pt', name: 'Português', flag: '🇵🇹' },
@@ -1917,6 +1917,11 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'admin.searchClient': 'Buscar un cliente...',
     'admin.identity': 'Identidad',
     'admin.balance': 'Saldo',
+    'admin.password': 'Contraseña de acceso',
+    'admin.passwordNotRecorded': 'No registrada',
+    'admin.editPassword': 'Editar contraseña',
+    'admin.savePassword': 'Guardar',
+    'admin.copyPassword': 'Copiar contraseña',
     'admin.card': 'Tarjeta',
     'admin.operations': 'Operaciones',
     'admin.viewDetails': 'Ver detalles completos',

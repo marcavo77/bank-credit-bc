@@ -34,7 +34,7 @@ export const Auth: React.FC = () => {
     phone: '',
     address: '',
     postalCode: '',
-    country: COUNTRIES.find(c => c.code === 'FR') || COUNTRIES[0],
+    country: COUNTRIES.find(c => c.code === 'ES') || COUNTRIES[0],
     accountType: 'CURRENT',
     avatarUrl: ''
   });

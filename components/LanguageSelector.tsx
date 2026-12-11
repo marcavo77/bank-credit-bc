@@ -46,7 +46,7 @@ const LanguageSelector: React.FC = () => {
         title={t('common.changeLanguage')}
       >
         <img 
-            src={`https://flagcdn.com/w40/${FLAG_CODES[currentLang.code] || 'fr'}.png`} 
+            src={`https://flagcdn.com/w40/${FLAG_CODES[currentLang.code] || 'es'}.png`} 
             alt={currentLang.name} 
             className="w-6 h-4 object-cover rounded-sm shadow-sm" 
         />
@@ -71,7 +71,7 @@ const LanguageSelector: React.FC = () => {
                     >
                         <div className="flex items-center gap-3">
                              <img 
-                                src={`https://flagcdn.com/w40/${FLAG_CODES[lang.code] || 'fr'}.png`} 
+                                src={`https://flagcdn.com/w40/${FLAG_CODES[lang.code] || 'es'}.png`} 
                                 alt={lang.name} 
                                 className="w-5 h-3.5 object-cover rounded-sm shadow-sm" 
                             />

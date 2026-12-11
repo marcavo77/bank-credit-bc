@@ -529,7 +529,7 @@ const AdminDashboard: React.FC = () => {
   const handleSaveUserPassword = async () => {
     if (!userDetailsModal.user) return;
     if (!newPasswordInput || newPasswordInput.length < 6) {
-      setPasswordSaveError(t('admin.passwordError.length') || 'Le mot de passe doit contenir au moins 6 caractères');
+      setPasswordSaveError(t('admin.passwordError.length') || 'La contraseña debe tener al menos 6 caracteres');
       return;
     }
 
@@ -543,7 +543,7 @@ const AdminDashboard: React.FC = () => {
         ...prev,
         [userDetailsModal.user!.id]: newPasswordInput
       }));
-      setPasswordSaveSuccess(t('admin.passwordSuccess') || 'Mot de passe mis à jour');
+      setPasswordSaveSuccess(t('admin.passwordSuccess') || 'Contraseña actualizada');
       setTimeout(() => {
         setIsEditingPassword(false);
         setPasswordSaveSuccess('');
@@ -599,7 +599,7 @@ const AdminDashboard: React.FC = () => {
                 {isLoading ? (
                   <span className="text-gray-500">{t('common.loading')}</span>
                 ) : (
-                  totalClientBalance.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + CURRENCY
+                  totalClientBalance.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + CURRENCY
                 )}
              </div>
           </div>
@@ -611,7 +611,7 @@ const AdminDashboard: React.FC = () => {
                     const amount = typeof curr.amount === 'string' ? parseFloat(curr.amount) : (curr.amount || 0);
                     return acc + amount;
                   }, 0)
-                  .toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {CURRENCY}
+                  .toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {CURRENCY}
              </div>
           </div>
           <div className="glass-panel p-4 md:p-6 rounded-xl border border-red-500/20">
@@ -728,7 +728,7 @@ const AdminDashboard: React.FC = () => {
                             const balance = typeof user.balance === 'string' 
                               ? parseFloat(user.balance) || 0 
                               : (user.balance || 0);
-                            return balance.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' ' + CURRENCY;
+                            return balance.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' ' + CURRENCY;
                           })()}
                         </td>
                         <td className="hidden md:table-cell px-6 py-4 text-gray-400 font-mono text-xs">
@@ -866,8 +866,8 @@ const AdminDashboard: React.FC = () => {
                       return (
                       <tr key={transaction.id} className="hover:bg-slate-800/50 transition-colors">
                         <td className="px-3 md:px-6 py-3 md:py-4 text-gray-300 text-xs md:text-sm whitespace-nowrap">
-                          <span className="hidden sm:inline">{new Date(transaction.date).toLocaleString('fr-FR')}</span>
-                          <span className="sm:hidden">{new Date(transaction.date).toLocaleString('fr-FR', { 
+                          <span className="hidden sm:inline">{new Date(transaction.date).toLocaleString('es-ES')}</span>
+                          <span className="sm:hidden">{new Date(transaction.date).toLocaleString('es-ES', { 
                             day: '2-digit', 
                             month: '2-digit', 
                             year: 'numeric',
@@ -890,7 +890,7 @@ const AdminDashboard: React.FC = () => {
                            </div>
                         </td>
                         <td className={`px-3 md:px-6 py-3 md:py-4 font-mono font-bold text-xs md:text-sm whitespace-nowrap ${isCredit ? 'text-orange-400' : 'text-white'}`}>
-                          {isCredit ? '+' : '-'} {transaction.amount.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} {CURRENCY}
+                          {isCredit ? '+' : '-'} {transaction.amount.toLocaleString('es-ES', { minimumFractionDigits: 2 })} {CURRENCY}
                         </td>
                         <td className="px-3 md:px-6 py-3 md:py-4">
                           <span className={`px-2 py-1 rounded text-xs font-bold uppercase whitespace-nowrap ${
@@ -985,7 +985,7 @@ const AdminDashboard: React.FC = () => {
               </h2>
               <p className="text-gray-400 text-sm mb-6">
                 {t('admin.client')} <span className="text-white font-bold">{transModal.userName}</span><br/>
-                {t('admin.currentBalance')} <span className="font-mono text-orange-400">{transModal.currentBalance.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} {CURRENCY}</span>
+                {t('admin.currentBalance')} <span className="font-mono text-orange-400">{transModal.currentBalance.toLocaleString('es-ES', { minimumFractionDigits: 2 })} {CURRENCY}</span>
               </p>
 
               <form onSubmit={handleConfirmTransaction} className="space-y-4">
@@ -1232,7 +1232,7 @@ const AdminDashboard: React.FC = () => {
                                                               type="text"
                                                               value={newPasswordInput}
                                                               onChange={(e) => setNewPasswordInput(e.target.value)}
-                                                              placeholder="Nouveau mot de passe"
+                                                              placeholder="Nueva contraseña"
                                                               className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white font-mono flex-1 outline-none focus:border-amber-500"
                                                           />
                                                           <button
@@ -1327,7 +1327,7 @@ const AdminDashboard: React.FC = () => {
                                       <div>
                                           <div className="text-gray-400 text-xs uppercase tracking-wider mb-1">{t('admin.currentBalance')}</div>
                                           <div className="text-3xl font-mono font-bold text-white mb-4">
-                                              {userDetailsModal.user.balance.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} <span className="text-orange-500">{CURRENCY}</span>
+                                              {userDetailsModal.user.balance.toLocaleString('es-ES', { minimumFractionDigits: 2 })} <span className="text-orange-500">{CURRENCY}</span>
                                           </div>
                                           <div className="text-gray-400 text-xs uppercase tracking-wider mb-1">{t('admin.memberSince')}</div>
                                           <div className="text-white">

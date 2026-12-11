@@ -6,7 +6,7 @@ const TransactionSuccessModal: React.FC = () => {
   const { closeTransactionSuccessModal, lastCompletedTransaction, t } = useBank();
 
   const formatAmount = (amount: number): string => {
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat('es-ES', {
       style: 'currency',
       currency: 'EUR',
       minimumFractionDigits: 2,

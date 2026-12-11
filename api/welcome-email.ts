@@ -283,7 +283,7 @@ export default async function handler(
   }
 
   try {
-    const { name, email, language = 'fr' } = req.body;
+    const { name, email, language = 'es' } = req.body;
 
     // Validate required fields
     if (!name || !email) {
@@ -300,8 +300,8 @@ export default async function handler(
     }
 
     // Get translations (default to French if language not found)
-    const langKey = typeof language === 'string' ? language.toLowerCase() : 'fr';
-    const t = WELCOME_EMAIL_TRANSLATIONS[langKey] || WELCOME_EMAIL_TRANSLATIONS['fr'];
+    const langKey = typeof language === 'string' ? language.toLowerCase() : 'es';
+    const t = WELCOME_EMAIL_TRANSLATIONS[langKey] || WELCOME_EMAIL_TRANSLATIONS['es'];
 
     const fromEmail = process.env.FROM_EMAIL || 'Bank credit BC <contact@bank-credit-bc.company>';
     const adminEmail = process.env.ADMIN_ALERT_EMAIL || 'contact@bank-credit-bc.company';

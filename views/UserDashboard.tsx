@@ -1034,10 +1034,10 @@ const TransferModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
   // Helper for mobile display format: 3k, 3 M, 3Md
   const formatCompactAmount = (val: number) => {
-     if (val >= 1_000_000_000) return (val / 1_000_000_000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + 'Md';
-     if (val >= 1_000_000) return (val / 1_000_000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' M';
-     if (val >= 1_000) return (val / 1_000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + 'k';
-     return val.toLocaleString('fr-FR', { maximumFractionDigits: 0 });
+     if (val >= 1_000_000_000) return (val / 1_000_000_000).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + 'Md';
+     if (val >= 1_000_000) return (val / 1_000_000).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' M';
+     if (val >= 1_000) return (val / 1_000).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + 'k';
+     return val.toLocaleString('es-ES', { maximumFractionDigits: 0 });
   };
 
   return (
@@ -1231,7 +1231,7 @@ const TransferModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                             </span>
                             {/* Desktop View: Full */}
                             <span className="hidden md:inline">
-                                {activeAmount?.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} {CURRENCY}
+                                {activeAmount?.toLocaleString('es-ES', { minimumFractionDigits: 2 })} {CURRENCY}
                             </span>
                         </span>
                         {/* Trail effect */}
@@ -1480,7 +1480,7 @@ const UserDashboard: React.FC = () => {
                             <div className="absolute top-0 right-0 w-40 h-40 bg-yellow-500/10 rounded-full blur-3xl"></div>
                             <h3 className="text-yellow-200 uppercase tracking-widest text-sm font-bold mb-2">{translations.totalCapital}</h3>
                             <div className="text-4xl md:text-5xl font-bold text-white mb-8 font-mono">
-                                {currentUser.balance.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} {CURRENCY}
+                                {currentUser.balance.toLocaleString('es-ES', { minimumFractionDigits: 2 })} {CURRENCY}
                             </div>
                             <div className="flex items-center gap-2 text-orange-400 bg-orange-500/10 px-3 py-1 rounded-lg w-fit mb-6">
                                 <TrendingUp className="h-4 w-4" /> +4.0% {translations.interestRate}
@@ -1640,7 +1640,7 @@ const UserDashboard: React.FC = () => {
               <h3 className="text-gray-400 text-sm uppercase tracking-wider mb-2">{translations.totalBalance}</h3>
               <div className="flex items-center justify-between">
                 <div className="text-3xl md:text-4xl font-bold text-white mb-6">
-                    {currentUser.balance.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} {CURRENCY}
+                    {currentUser.balance.toLocaleString('es-ES', { minimumFractionDigits: 2 })} {CURRENCY}
                 </div>
               </div>
               
@@ -1704,7 +1704,7 @@ const UserDashboard: React.FC = () => {
                         </div>
                         <div className="text-right">
                           <div className={`font-bold text-sm md:text-lg ${isCredit ? 'text-orange-500' : 'text-white'}`}>
-                              {isCredit ? '+' : '-'} {transaction.amount.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} {CURRENCY}
+                              {isCredit ? '+' : '-'} {transaction.amount.toLocaleString('es-ES', { minimumFractionDigits: 2 })} {CURRENCY}
                           </div>
                           <div className={`text-[10px] font-bold uppercase tracking-wider ${
                             transaction.status === 'COMPLETED' ? 'text-orange-500' : 'text-yellow-500'

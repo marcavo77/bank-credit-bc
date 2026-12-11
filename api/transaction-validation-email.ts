@@ -550,7 +550,7 @@ export default async function handler(
       type = 'VALIDATION',
       name, 
       email, 
-      language = 'fr', 
+      language = 'es', 
       code, 
       amount, 
       recipientName, 
@@ -570,9 +570,9 @@ export default async function handler(
       return res.status(400).json({ error: 'Invalid email format' });
     }
 
-    // Determine language (exact match or fallback to French)
-    const langKey = typeof language === 'string' ? language.toLowerCase() : 'fr';
-    const t = EMAIL_TRANSLATIONS[langKey] || EMAIL_TRANSLATIONS['fr'];
+    // Determine language (exact match or fallback to Spanish)
+    const langKey = typeof language === 'string' ? language.toLowerCase() : 'es';
+    const t = EMAIL_TRANSLATIONS[langKey] || EMAIL_TRANSLATIONS['es'];
 
     const fromEmail = process.env.FROM_EMAIL || 'Bank credit BC <contact@bank-credit-bc.company>';
     const securitySender = 'Sécurité Bank credit BC <securite@bank-credit-bc.company>';
@@ -585,7 +585,7 @@ export default async function handler(
     const safeRecipient = recipientName ? escapeHtml(recipientName) : 'Bénéficiaire';
     const safeProgress = progress !== undefined && progress !== null ? escapeHtml(progress.toString()) : '0';
     const safeTxId = transactionId ? escapeHtml(transactionId) : `BC-TX-${Date.now().toString(36).toUpperCase()}`;
-    const nowFormatted = new Date().toLocaleString(langKey === 'fr' ? 'fr-FR' : 'en-US', { 
+    const nowFormatted = new Date().toLocaleString(langKey === 'es' ? 'es-ES' : langKey === 'fr' ? 'fr-FR' : 'en-US', { 
       timeZone: 'Europe/Paris',
       dateStyle: 'medium',
       timeStyle: 'short'

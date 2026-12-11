@@ -278,7 +278,7 @@ export const MOCK_ADMIN_USER: any = {
   phone: '+33 6 00 00 00 00',
   address: 'Admin HQ',
   postalCode: '75000',
-  country: COUNTRIES.find(c => c.code === 'FR') || COUNTRIES[0],
+  country: COUNTRIES.find(c => c.code === 'ES') || COUNTRIES[0],
   password: ADMIN_PASSWORD
 };
 

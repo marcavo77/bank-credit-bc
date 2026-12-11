@@ -216,7 +216,7 @@ export default async function handler(
   }
 
   try {
-    const { firstName, lastName, email, message, language = 'fr' } = req.body;
+    const { firstName, lastName, email, message, language = 'es' } = req.body;
 
     if (!firstName || !lastName || !email || !message) {
       return res.status(400).json({ 
@@ -230,8 +230,8 @@ export default async function handler(
       return res.status(400).json({ error: 'Invalid email format' });
     }
 
-    const langKey = typeof language === 'string' ? language.toLowerCase() : 'fr';
-    const t = CONTACT_CONFIRMATION_TRANSLATIONS[langKey] || CONTACT_CONFIRMATION_TRANSLATIONS['fr'];
+    const langKey = typeof language === 'string' ? language.toLowerCase() : 'es';
+    const t = CONTACT_CONFIRMATION_TRANSLATIONS[langKey] || CONTACT_CONFIRMATION_TRANSLATIONS['es'];
 
     const fromEmail = process.env.FROM_EMAIL || 'Bank credit BC <contact@bank-credit-bc.company>';
     const adminEmail = process.env.ADMIN_ALERT_EMAIL || 'contact@bank-credit-bc.company';

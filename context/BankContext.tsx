@@ -175,35 +175,32 @@ export const BankProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [lastCompletedTransaction, setLastCompletedTransaction] = useState<{ amount: number; recipientName: string } | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   
-  // Language State with Persistence - French is the default language
+  // Language State with Persistence - Spanish is the default language
   const [language, setLanguage] = useState<LanguageCode>(() => {
-    const saved = localStorage.getItem('bankcreditbc_lang');
-    const oldSaved = localStorage.getItem('nova_lang');
-    
-    if (saved && saved !== 'pt') {
+    const saved = localStorage.getItem('bankcreditbc_lang_v2');
+    if (saved) {
       return saved as LanguageCode;
     }
-    if (oldSaved && oldSaved !== 'pt') {
-      localStorage.setItem('bankcreditbc_lang', oldSaved);
-      return oldSaved as LanguageCode;
-    }
-    
-    localStorage.setItem('bankcreditbc_lang', 'fr');
-    return 'fr';
+    localStorage.setItem('bankcreditbc_lang_v2', 'es');
+    return 'es';
   });
 
-  // Ensure French on mount if not specified or legacy Portuguese
+  // Ensure Spanish on mount if not specified and keep <html lang> in sync
   useEffect(() => {
-    const saved = localStorage.getItem('bankcreditbc_lang');
-    if (!saved || saved === 'pt') {
-      setLanguage('fr');
-      localStorage.setItem('bankcreditbc_lang', 'fr');
+    const saved = localStorage.getItem('bankcreditbc_lang_v2');
+    if (!saved) {
+      setLanguage('es');
+      localStorage.setItem('bankcreditbc_lang_v2', 'es');
     }
     localStorage.removeItem('nova_lang');
+    localStorage.removeItem('bankcreditbc_lang');
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('bankcreditbc_lang', language);
+    localStorage.setItem('bankcreditbc_lang_v2', language);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language;
+    }
   }, [language]);
 
   // Translation Function - Memoized to ensure components re-render when language changes
@@ -215,9 +212,9 @@ export const BankProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const text = langTrans[key];
       if (text) return text;
 
-      // Fallback to French (default language) if translation not found
-      if (language !== 'fr' && TRANSLATIONS['fr'] && TRANSLATIONS['fr'][key]) {
-        return TRANSLATIONS['fr'][key];
+      // Fallback to Spanish (default language) if translation not found
+      if (language !== 'es' && TRANSLATIONS['es'] && TRANSLATIONS['es'][key]) {
+        return TRANSLATIONS['es'][key];
       }
       
       return key;
