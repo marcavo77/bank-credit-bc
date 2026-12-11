@@ -204,6 +204,83 @@ const CONTACT_CONFIRMATION_TRANSLATIONS: Record<string, Record<string, string>> 
     footer: 'مع خالص التحيات،',
     footerTeam: 'فريق علاقات العملاء في Bank credit BC',
     footerNote: 'هذا البريد الآلي يؤكد استلام رسالتك بنجاح.'
+  },
+  no: {
+    subject: 'Bekreftelse på din henvendelse - Bank credit BC',
+    badge: 'Kundeservice',
+    greeting: 'Hei',
+    message1: 'Vi har mottatt meldingen din og takker for at du kontaktet Bank credit BC.',
+    message2: 'En dedikert rådgiver gjennomgår nå saken din og vil svare deg innen <strong>24 virketimer</strong>.',
+    summaryTitle: 'Sammendrag av meldingen din:',
+    footer: 'Med vennlig hilsen,',
+    footerTeam: 'Bank credit BC Kundeservice',
+    footerNote: 'Denne automatiske e-posten bekrefter at henvendelsen din er mottatt.'
+  },
+  da: {
+    subject: 'Bekræftelse på din henvendelse - Bank credit BC',
+    badge: 'Kundeservice',
+    greeting: 'Hej',
+    message1: 'Vi har modtaget din besked og takker for, at du kontaktede Bank credit BC.',
+    message2: 'En dedikeret rådgiver gennemgår i øjeblikket din henvendelse og vender tilbage inden for <strong>24 arbejdstimer</strong>.',
+    summaryTitle: 'Resumé af din besked:',
+    footer: 'Med venlig hilsen,',
+    footerTeam: 'Bank credit BC Kundeservice',
+    footerNote: 'Denne automatiske e-mail bekræfter modtagelsen af din henvendelse.'
+  },
+  sk: {
+    subject: 'Potvrdenie prijatia vašej správy - Bank credit BC',
+    badge: 'Zákaznícka podpora',
+    greeting: 'Dobrý deň',
+    message1: 'Úspešne sme prijali vašu správu a ďakujeme, že ste kontaktovali Bank credit BC.',
+    message2: 'Špecializovaný poradca momentálne posudzuje vašu požiadavku a ozve sa vám do <strong>24 pracovných hodín</strong>.',
+    summaryTitle: 'Zhrnutie vašej správy:',
+    footer: 'S pozdravom,',
+    footerTeam: 'Tím klientskej podpory Bank credit BC',
+    footerNote: 'Tento automatický e-mail potvrdzuje úspešné prijatie vašej požiadavky.'
+  },
+  sl: {
+    subject: 'Potrdilo o prejemu vašega sporočila - Bank credit BC',
+    badge: 'Podpora strankam',
+    greeting: 'Pozdravljeni',
+    message1: 'Uspešno smo prejeli vaše sporočilo in se vam zahvaljujemo za stik z Bank credit BC.',
+    message2: 'Namenski svetovalec trenutno pregleduje vašo zahtevo in vam bo odgovoril v roku <strong>24 delovnih ur</strong>.',
+    summaryTitle: 'Povzetek vašega sporočila:',
+    footer: 'Lep pozdrav,',
+    footerTeam: 'Ekipa za odnose s strankami Bank credit BC',
+    footerNote: 'To samodejno sporočilo potrjuje uspešen prejem vaše zahteve.'
+  },
+  hr: {
+    subject: 'Potvrda primitka vaše poruke - Bank credit BC',
+    badge: 'Korisnička podrška',
+    greeting: 'Pozdrav',
+    message1: 'Uspješno smo zaprimili vašu poruku i zahvaljujemo vam što ste kontaktirali Bank credit BC.',
+    message2: 'Ovlašteni savjetnik trenutačno pregledava vaš zahtjev te će vam odgovoriti u roku od <strong>24 radna sata</strong>.',
+    summaryTitle: 'Sažetak vaše poruke:',
+    footer: 'Srdačan pozdrav,',
+    footerTeam: 'Tim za odnose s klijentima Bank credit BC',
+    footerNote: 'Ova automatska poruka potvrđuje uspješan primitak vašeg upita.'
+  },
+  fi: {
+    subject: 'Vahvistus yhteydenotostasi - Bank credit BC',
+    badge: 'Asiakaspalvelu',
+    greeting: 'Hei',
+    message1: 'Olemme vastaanottaneet viestisi ja kiitämme yhteydenotostasi Bank credit BC:hen.',
+    message2: 'Asiantuntijamme käsittelee pyyntöäsi parhaillaan ja palaa sinulle <strong>24 arkipäivän tunnin</strong> kuluessa.',
+    summaryTitle: 'Viestisi yhteenveto:',
+    footer: 'Ystävällisin terveisin,',
+    footerTeam: 'Bank credit BC Asiakaspalvelu',
+    footerNote: 'Tämä automaattinen viesti vahvistaa yhteydenottosi vastaanottamisen.'
+  },
+  ro: {
+    subject: 'Confirmarea solicitării dumneavoastră - Bank credit BC',
+    badge: 'Serviciul Clienți',
+    greeting: 'Bună ziua',
+    message1: 'Am primit mesajul dumneavoastră și vă mulțumim că ați contactat Bank credit BC.',
+    message2: 'Un consilier dedicat analizează în prezent solicitarea dumneavoastră și vă va răspunde în termen de <strong>24 de ore lucrătoare</strong>.',
+    summaryTitle: 'Rezumatul mesajului dumneavoastră:',
+    footer: 'Cu stimă,',
+    footerTeam: 'Echipa Relații Clienți Bank credit BC',
+    footerNote: 'Acest mesaj automat confirmă primirea cu succes a solicitării dumneavoastră.'
   }
 };
 

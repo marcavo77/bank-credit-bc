@@ -7,17 +7,19 @@ import { LanguageCode } from '../translations';
 
 // Mapping pour FlagCDN (conversion code langue -> code pays)
 const FLAG_CODES: Record<string, string> = {
-  fr: 'fr',
-  en: 'us',
   es: 'es',
-  de: 'de',
+  fr: 'fr',
   it: 'it',
   pt: 'pt',
+  en: 'gb',
+  no: 'no',
   nl: 'nl',
-  ru: 'ru',
-  zh: 'cn',
-  ja: 'jp',
-  ar: 'sa'
+  da: 'dk',
+  sk: 'sk',
+  sl: 'si',
+  hr: 'hr',
+  fi: 'fi',
+  ro: 'ro'
 };
 
 const LanguageSelector: React.FC = () => {

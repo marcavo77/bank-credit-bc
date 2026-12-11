@@ -2,7 +2,7 @@
 
 export type UserRole = 'USER' | 'ADMIN';
 export type AccountType = 'CURRENT' | 'SAVINGS';
-export type LanguageCode = 'fr' | 'en' | 'es' | 'de' | 'it' | 'pt' | 'nl' | 'ru' | 'zh' | 'ja' | 'ar';
+export type LanguageCode = 'es' | 'fr' | 'it' | 'pt' | 'en' | 'no' | 'nl' | 'da' | 'sk' | 'sl' | 'hr' | 'fi' | 'ro';
 
 export interface Country {
   code: string;

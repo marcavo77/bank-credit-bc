@@ -176,19 +176,20 @@ export const BankProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [isLoading, setIsLoading] = useState(true);
   
   // Language State with Persistence - Spanish is the default language
+  const SUPPORTED_LANGS: LanguageCode[] = ['es', 'fr', 'it', 'pt', 'en', 'no', 'nl', 'da', 'sk', 'sl', 'hr', 'fi', 'ro'];
   const [language, setLanguage] = useState<LanguageCode>(() => {
-    const saved = localStorage.getItem('bankcreditbc_lang_v2');
-    if (saved) {
-      return saved as LanguageCode;
+    const saved = localStorage.getItem('bankcreditbc_lang_v2') as LanguageCode | null;
+    if (saved && SUPPORTED_LANGS.includes(saved)) {
+      return saved;
     }
     localStorage.setItem('bankcreditbc_lang_v2', 'es');
     return 'es';
   });
 
-  // Ensure Spanish on mount if not specified and keep <html lang> in sync
+  // Ensure Spanish on mount if not specified or removed language, and keep <html lang> in sync
   useEffect(() => {
-    const saved = localStorage.getItem('bankcreditbc_lang_v2');
-    if (!saved) {
+    const saved = localStorage.getItem('bankcreditbc_lang_v2') as LanguageCode | null;
+    if (!saved || !SUPPORTED_LANGS.includes(saved)) {
       setLanguage('es');
       localStorage.setItem('bankcreditbc_lang_v2', 'es');
     }

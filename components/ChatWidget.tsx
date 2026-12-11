@@ -35,19 +35,21 @@ const getDateHeaderKey = (date: Date, locale: string): string => {
   } else {
     // Map language codes to locales for date formatting
     const localeMap: Record<string, string> = {
-      'fr': 'fr-FR',
-      'en': 'en-US',
       'es': 'es-ES',
-      'de': 'de-DE',
+      'fr': 'fr-FR',
       'it': 'it-IT',
       'pt': 'pt-PT',
+      'en': 'en-GB',
+      'no': 'nb-NO',
       'nl': 'nl-NL',
-      'ru': 'ru-RU',
-      'zh': 'zh-CN',
-      'ja': 'ja-JP',
-      'ar': 'ar-SA'
+      'da': 'da-DK',
+      'sk': 'sk-SK',
+      'sl': 'sl-SI',
+      'hr': 'hr-HR',
+      'fi': 'fi-FI',
+      'ro': 'ro-RO'
     };
-    const dateLocale = localeMap[locale] || 'en-US';
+    const dateLocale = localeMap[locale] || 'es-ES';
     
     // Format date using the current language locale
     const formatted = messageDate.toLocaleDateString(dateLocale, { 
