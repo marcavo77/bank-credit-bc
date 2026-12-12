@@ -190,12 +190,22 @@ const StockMarketWidget: React.FC = () => {
                 {[...marketData].sort((a,b) => b.price - a.price).map((stock) => (
                   <div key={stock.symbol} className="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg transition-colors group border border-transparent hover:border-white/5">
                     <div className="flex items-center gap-3">
-                       <div className="w-8 h-8 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                       <div className="w-8 h-8 rounded-full bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
                           <img 
-                            src={`https://logo.clearbit.com/${stock.domain}`} 
+                            src={`/logos/${stock.symbol.replace(/[^a-zA-Z0-9_-]/g, '_')}.png`} 
                             alt={stock.name}
-                            className="w-full h-full object-contain"
-                            onError={(e) => { (e.target as HTMLImageElement).src = 'https://via.placeholder.com/32?text=' + stock.symbol[0]; }}
+                            className="w-full h-full object-contain rounded-full"
+                            onError={(e) => {
+                              const img = e.target as HTMLImageElement;
+                              img.style.display = 'none';
+                              const parent = img.parentElement;
+                              if (parent && !parent.querySelector('.fallback-initial')) {
+                                const span = document.createElement('span');
+                                span.className = 'fallback-initial text-xs font-bold text-[#0A194E]';
+                                span.textContent = stock.symbol[0];
+                                parent.appendChild(span);
+                              }
+                            }}
                           />
                        </div>
                        <div className="min-w-0">
@@ -266,7 +276,7 @@ const SavingsGlobalRankingWidget: React.FC = () => {
         { name: "JPMorgan Chase", symbol: "JPM", price: 320.50, change: 0, logoDomain: "jpmorganchase.com" },
         { name: "Samsung", symbol: "005930.KS", price: 315.20, change: 0, logoDomain: "samsung.com" },
         { name: "LVMH", symbol: "MC.PA", price: 310.80, change: 0, logoDomain: "lvmh.com" },
-        { name: "Bank credit BC Corp.", symbol: "OBQ", price: 300.00, change: 0, isHero: true, logoDomain: "bank-credit-bc.company" }, // HERO
+        { name: "Bank credit BC Corp.", symbol: "BC", price: 300.00, change: 0, isHero: true, logoDomain: "bank-credit-bc.company" }, // HERO
         { name: "Walmart", symbol: "WMT", price: 295.40, change: 0, logoDomain: "walmart.com" },
         { name: "Procter & Gamble", symbol: "PG", price: 290.10, change: 0, logoDomain: "pg.com" },
 
@@ -362,7 +372,7 @@ const SavingsGlobalRankingWidget: React.FC = () => {
                                 key={company.symbol}
                                 className={`flex items-center justify-between p-2 md:p-3 rounded-xl transition-all duration-500 ${
                                     isNova 
-                                    ? 'bg-orange-500/20 border border-orange-500/50 shadow-[0_0_15px_rgba(255, 98, 0,0.2)] transform scale-[1.02]' 
+                                    ? 'bg-orange-500/20 border border-orange-500/50 shadow-[0_0_15px_rgba(255,98,0,0.2)] transform scale-[1.02]' 
                                     : 'bg-slate-800/30 border border-transparent hover:bg-slate-700/50'
                                 }`}
                             >
@@ -381,10 +391,20 @@ const SavingsGlobalRankingWidget: React.FC = () => {
                                             </div>
                                         ) : (
                                             <img 
-                                                src={`https://logo.clearbit.com/${company.logoDomain}`} 
+                                                src={`/logos/${company.symbol.replace(/[^a-zA-Z0-9_-]/g, '_')}.png`} 
                                                 alt={company.name}
-                                                className="w-full h-full object-contain"
-                                                onError={(e) => { (e.target as HTMLImageElement).src = 'https://via.placeholder.com/32?text=' + company.symbol[0]; }}
+                                                className="w-full h-full object-contain rounded-full"
+                                                onError={(e) => {
+                                                  const img = e.target as HTMLImageElement;
+                                                  img.style.display = 'none';
+                                                  const parent = img.parentElement;
+                                                  if (parent && !parent.querySelector('.fallback-initial')) {
+                                                    const span = document.createElement('span');
+                                                    span.className = 'fallback-initial text-xs font-bold text-[#0A194E]';
+                                                    span.textContent = company.symbol[0];
+                                                    parent.appendChild(span);
+                                                  }
+                                                }}
                                             />
                                         )}
                                     </div>
