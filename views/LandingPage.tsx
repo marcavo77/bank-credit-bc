@@ -4,6 +4,7 @@ import Hero from '../components/Hero';
 import Footer from '../components/Footer';
 import { useBank } from '../context/BankContext';
 import { BankCreditLionIcon } from '../components/Logo';
+import { COMPETITORS } from '../constants';
 import { 
   ShieldCheck, 
   Globe, 
@@ -145,6 +146,52 @@ const LandingPage: React.FC = () => {
             >
               {t('features.cta')} <ArrowRight className="h-4 w-4" />
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Partner Banks Continuous Marquee Section */}
+      <section className="py-16 bg-slate-950/70 border-t border-slate-800/80 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 text-center mb-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-bold uppercase tracking-widest mb-3">
+            <Globe className="h-3.5 w-3.5" />
+            <span>{t('partners.badge')}</span>
+          </div>
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white">
+            {t('partners.title')}
+          </h3>
+        </div>
+
+        {/* Seamless Infinite Horizontal Track */}
+        <div className="relative w-full overflow-hidden">
+          {/* Smooth Left & Right Fade Edges */}
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-slate-950 to-transparent z-10"></div>
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-slate-950 to-transparent z-10"></div>
+
+          <div className="animate-bc-marquee py-2">
+            {[...COMPETITORS, ...COMPETITORS].map((bank, idx) => (
+              <div
+                key={`${bank.symbol}-${idx}`}
+                className="flex items-center gap-3.5 mx-3 px-5 py-3.5 rounded-2xl bg-slate-900/90 border border-white/10 hover:border-[#FF6200]/50 hover:bg-slate-800/90 transition-all shadow-lg shrink-0 group"
+              >
+                <div className="w-10 h-10 rounded-full bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                  <img
+                    src={`/logos/${bank.symbol.replace(/[^a-zA-Z0-9_-]/g, '_')}.png`}
+                    alt={bank.name}
+                    className="w-full h-full object-contain rounded-full"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="text-left">
+                  <div className="text-white font-bold text-sm whitespace-nowrap leading-tight">
+                    {bank.name}
+                  </div>
+                  <div className="text-[11px] text-orange-400/80 font-mono tracking-wider">
+                    {bank.symbol} • SEPA / SWIFT
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

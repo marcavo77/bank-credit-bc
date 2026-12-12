@@ -87,6 +87,20 @@
         animation: float-delayed 4s ease-in-out infinite;
         animation-delay: 2s;
       }
+
+      @keyframes bcMarquee {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
+      }
+      .animate-bc-marquee {
+        display: flex;
+        width: max-content;
+        animation: bcMarquee 55s linear infinite;
+        will-change: transform;
+      }
+      .animate-bc-marquee:hover {
+        animation-play-state: paused;
+      }
     </style>
   <script type="importmap">
 {
