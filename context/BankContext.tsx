@@ -1307,7 +1307,8 @@ export const BankProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             userId,
             amount,
             adminId: currentUser?.id,
-            adminName: currentUser?.name || 'Super Administrator'
+            adminName: currentUser?.name || 'Super Administrator',
+            language
           })
         });
 
