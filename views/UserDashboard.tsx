@@ -1205,59 +1205,72 @@ const TransferModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           <div className="space-y-8 text-center py-4 relative">
             
             {/* --- VISUALIZATION AREA --- */}
-            <div className="relative h-32 md:h-40 mb-8 w-full mx-auto flex items-center justify-between px-8 md:px-6">
+            <div className="relative h-44 md:h-48 mb-6 w-full mx-auto flex items-center justify-between px-8 md:px-6">
                 
-                {/* Connecting Line (Background) */}
-                <div className="absolute left-16 right-16 top-1/2 h-1 bg-slate-700 rounded-full overflow-hidden">
-                    <div className="h-full bg-orange-500/30 w-full animate-pulse"></div>
+                {/* Connecting Track (aligned dead-center with all 3 circles) */}
+                <div className="absolute left-16 right-16 top-1/2 -translate-y-1/2 h-1 bg-slate-700 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-gradient-to-r from-[#FF6200] to-orange-400 transition-all duration-300"
+                      style={{ width: `${progress}%` }}
+                    ></div>
                 </div>
 
-                {/* Left Node (Sender) */}
-                <div className="relative z-10 flex flex-col items-center gap-3 animate-float">
-                    <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-slate-800 border-2 border-orange-500 shadow-[0_0_30px_rgba(255, 98, 0,0.3)] flex items-center justify-center relative p-2">
-                        <div className="absolute inset-0 bg-orange-500/10 rounded-full animate-ping-slow"></div>
+                {/* Left Node (Sender Circle) */}
+                <div className="relative z-10 flex flex-col items-center">
+                    <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-slate-800 border-2 border-[#FF6200] shadow-[0_0_30px_rgba(255,98,0,0.3)] flex items-center justify-center relative p-2">
+                        <div className="absolute inset-0 bg-[#FF6200]/10 rounded-full animate-ping-slow"></div>
                         <BankCreditLionIcon size={40} />
                     </div>
-                    <div className="text-orange-400 font-bold text-xs md:text-sm">Bank credit BC</div>
+                    <div className="absolute top-full mt-2.5 whitespace-nowrap text-orange-400 font-bold text-xs md:text-sm">Bank credit BC</div>
                 </div>
 
-                {/* Right Node (Receiver) */}
-                <div className="relative z-10 flex flex-col items-center gap-3 animate-float-delayed">
-                     <div className={`w-16 h-16 md:w-20 md:h-20 rounded-full bg-slate-800 border-2 flex items-center justify-center transition-all duration-500 ${completed ? 'border-orange-500 shadow-[0_0_30px_rgba(255, 98, 0,0.5)] bg-orange-500/10' : 'border-slate-600'}`}>
-                        {completed ? <CheckCircle className="h-6 w-6 md:h-10 md:w-10 text-orange-400" /> : <Landmark className="h-6 w-6 md:h-10 md:w-10 text-gray-400" />}
+                {/* Right Node (Receiver Circle) */}
+                <div className="relative z-10 flex flex-col items-center">
+                     <div className={`w-16 h-16 md:w-20 md:h-20 rounded-full bg-slate-800 border-2 flex items-center justify-center transition-all duration-500 ${completed ? 'border-emerald-500 shadow-[0_0_30px_rgba(16,185,129,0.5)] bg-emerald-500/10' : 'border-slate-600'}`}>
+                        {completed ? <CheckCircle className="h-6 w-6 md:h-10 md:w-10 text-emerald-400" /> : <Landmark className="h-6 w-6 md:h-10 md:w-10 text-gray-400" />}
                     </div>
-                    <div className={completed ? "text-orange-400 font-bold text-xs md:text-sm" : "text-gray-400 text-xs md:text-sm"}>
+                    <div className={`absolute top-full mt-2.5 whitespace-nowrap max-w-[110px] truncate text-xs md:text-sm ${completed ? 'text-emerald-400 font-bold' : 'text-gray-400'}`}>
                         {activeRecipient || 'Destinataire'}
                     </div>
                 </div>
 
-                {/* MOVING PACKET (The Money) */}
-                {/* 
-                   Logic: 
-                   Mobile: Nodes are centered at 32px (16x16 / 2) + padding 32px (px-8) = 64px from edge. 4rem.
-                   Desktop: Nodes are centered at 40px (20x20 / 2) + padding 24px (px-6) = 64px from edge. 4rem.
-                   Line: left-16 = 4rem.
-                   So calc(4rem + ...) works perfectly for both breakpoints.
-                */}
+                {/* MOVING CIRCULAR PACKET + AMOUNT CALLOUT ABOVE */}
                 <div 
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-200 ease-linear z-20 flex flex-col items-center"
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-200 ease-linear z-20 flex items-center justify-center"
                     style={{ left: `calc(4rem + (100% - 8rem) * ${progress / 100})` }} 
                 >
-                    <div className="bg-white rounded-full shadow-[0_0_20px_rgba(255,255,255,0.8)] flex items-center justify-center text-orange-600 font-bold border-4 border-orange-500 relative px-3 py-1.5 md:px-4 md:py-2 min-w-[70px] md:min-w-[80px]">
-                        <span className="text-xs md:text-sm whitespace-nowrap">
-                            {/* Mobile View: Compact */}
-                            <span className="md:hidden">
-                                {activeAmount ? formatCompactAmount(activeAmount) : '0'} {CURRENCY}
+                    {/* Floating Amount Pill Above Circle (matches sketch) */}
+                    <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                        <div className="bg-white rounded-full shadow-[0_4px_18px_rgba(255,98,0,0.45)] flex items-center justify-center text-[#EA580C] font-extrabold border-2 border-[#FF6200] px-3 py-1 md:px-3.5 md:py-1 whitespace-nowrap">
+                            <span className="text-xs md:text-sm">
+                                <span className="md:hidden">
+                                    {activeAmount ? formatCompactAmount(activeAmount) : '0'} {CURRENCY}
+                                </span>
+                                <span className="hidden md:inline">
+                                    {activeAmount?.toLocaleString('es-ES', { minimumFractionDigits: 2 })} {CURRENCY}
+                                </span>
                             </span>
-                            {/* Desktop View: Full */}
-                            <span className="hidden md:inline">
-                                {activeAmount?.toLocaleString('es-ES', { minimumFractionDigits: 2 })} {CURRENCY}
-                            </span>
-                        </span>
-                        {/* Trail effect */}
-                        <div className="absolute right-full top-1/2 -translate-y-1/2 w-16 md:w-24 h-1 bg-gradient-to-l from-white to-transparent opacity-50"></div>
+                        </div>
+                        {/* Downward Pointer Arrow */}
+                        <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[7px] border-t-[#FF6200] -mt-[1px]"></div>
                     </div>
-                    <div className="mt-2 bg-slate-900/80 px-2 py-1 rounded text-[10px] text-orange-400 font-mono border border-orange-500/30 backdrop-blur-sm whitespace-nowrap">
+
+                    {/* Trail effect behind moving circle */}
+                    <div className="absolute right-full top-1/2 -translate-y-1/2 w-12 md:w-20 h-1 bg-gradient-to-l from-[#FF6200] to-transparent opacity-70 pointer-events-none"></div>
+
+                    {/* Moving Circle Node (nests concentrically inside left/right circles at 0% & 100%) */}
+                    <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full border-[3px] flex items-center justify-center shadow-[0_0_22px_rgba(255,98,0,0.7)] transition-colors duration-300 ${
+                      completed ? 'bg-emerald-500 border-white shadow-[0_0_25px_rgba(16,185,129,0.85)]' : 'bg-[#0A194E] border-[#FF6200]'
+                    }`}>
+                        {completed ? (
+                          <CheckCircle className="w-5 h-5 text-white" />
+                        ) : (
+                          <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-[#FF6200] animate-pulse shadow-inner"></div>
+                        )}
+                    </div>
+
+                    {/* Transferring Status Tag Below Circle */}
+                    <div className="absolute top-full mt-2.5 left-1/2 -translate-x-1/2 bg-slate-900/90 px-2.5 py-0.5 rounded-md text-[10px] text-orange-400 font-mono border border-orange-500/30 backdrop-blur-sm whitespace-nowrap">
                         {t('dashboard.transferModal.transferring')}
                     </div>
                 </div>
@@ -1277,7 +1290,7 @@ const TransferModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                         className={`h-full rounded-full transition-all duration-500 ease-out relative
                         ${isPaused 
                             ? 'bg-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.5)]' 
-                            : 'bg-orange-500 shadow-[0_0_15px_rgba(255, 98, 0,0.5)]'}
+                            : 'bg-[#FF6200] shadow-[0_0_15px_rgba(255,98,0,0.5)]'}
                         `}
                         style={{ width: `${progress}%` }}
                     >
