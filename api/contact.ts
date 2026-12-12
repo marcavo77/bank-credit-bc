@@ -396,11 +396,19 @@ export default async function handler(
             <td align="center">
               <table role="presentation" style="max-width: 600px; width: 100%; background-color: #0F1F4D; border: 1px solid #1E3A8A; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);">
                 <tr>
-                  <td style="background: linear-gradient(135deg, #FF6200 0%, #EA580C 100%); padding: 35px 30px; text-align: center;">
-                    <div style="font-size: 24px; font-weight: 800; color: #ffffff;">
-                      BANK CREDIT BC
-                    </div>
-                    <div style="font-size: 13px; color: #FFEDD5; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px;">
+                  <td style="background: linear-gradient(135deg, #0A194E 0%, #081233 65%, #1E3A8A 100%); border-bottom: 3px solid #FF6200; padding: 32px 30px; text-align: center;">
+                    <table role="presentation" style="margin: 0 auto 10px auto;">
+                      <tr>
+                        <td style="vertical-align: middle; padding-right: 12px;">
+                          <img src="https://bank-credit-bc.company/logo.png" alt="Bank credit BC" width="42" height="42" style="display: block; width: 42px; height: 42px; border-radius: 10px;" />
+                        </td>
+                        <td style="vertical-align: middle; text-align: left;">
+                          <span style="font-size: 22px; font-weight: 900; color: #ffffff; letter-spacing: 0.8px;">BANK CREDIT</span>
+                          <span style="display: inline-block; background-color: #FF6200; color: #ffffff; font-size: 15px; font-weight: 900; padding: 3px 9px; border-radius: 6px; margin-left: 6px; vertical-align: middle;">BC</span>
+                        </td>
+                      </tr>
+                    </table>
+                    <div style="font-size: 12px; color: #FFEDD5; margin-top: 4px; text-transform: uppercase; letter-spacing: 1.5px;">
                       ${t.badge}
                     </div>
                   </td>

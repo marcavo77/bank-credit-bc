@@ -107,11 +107,11 @@ const StockMarketWidget: React.FC = () => {
                 <div className="flex items-center gap-2">
                     <BankCreditLionIcon size={32} className="w-6 h-6 md:w-8 md:h-8 shrink-0" />
                     <h3 className="text-lg md:text-2xl font-bold text-white">Bank credit BC Corp.</h3>
-                    <span className="text-gray-400 font-mono text-xs md:text-sm">($OBQ)</span>
+                    <span className="text-gray-400 font-mono text-xs md:text-sm">($BC)</span>
                 </div>
                 <div className="mt-2 flex items-baseline gap-2 md:gap-4">
                     <span className="text-xl md:text-3xl font-mono font-bold text-white">{novaPrice.toFixed(2)} €</span>
-                    <span className={`flex items-center text-xs md:text-sm font-bold ${isNovaUp ? 'text-orange-400' : 'text-red-400'}`}>
+                    <span className={`flex items-center text-xs md:text-sm font-bold ${isNovaUp ? 'text-emerald-400' : 'text-red-400'}`}>
                         {isNovaUp ? <TrendingUp className="h-3 w-3 md:h-4 md:w-4 mr-1"/> : <TrendingDown className="h-3 w-3 md:h-4 md:w-4 mr-1"/>}
                         {Math.abs(novaChange).toFixed(2)} ({((novaChange / 1245.50) * 100).toFixed(2)}%)
                     </span>
@@ -119,7 +119,7 @@ const StockMarketWidget: React.FC = () => {
                 </div>
                 <div className="text-right hidden sm:block">
                   <div className="text-xs text-gray-400 uppercase tracking-widest">{translations.volume}</div>
-                  <div className="text-orange-400 font-mono font-bold">{translations.strongBuy}</div>
+                  <div className="text-emerald-400 font-mono font-bold">{translations.strongBuy}</div>
                 </div>
             </div>
 
@@ -128,12 +128,12 @@ const StockMarketWidget: React.FC = () => {
                 <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 500 200">
                 <defs>
                     <linearGradient id="chartGradientNova" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FF6200" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="#FF6200" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#10b981" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
                     </linearGradient>
                 </defs>
                 <path d={getAreaPath(novaHistory, 500, 200)} fill="url(#chartGradientNova)" />
-                <path d={getGraphPath(novaHistory, 500, 200)} fill="none" stroke="#FF6200" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="drop-shadow-[0_0_10px_rgba(255, 98, 0,0.5)]" />
+                <path d={getGraphPath(novaHistory, 500, 200)} fill="none" stroke="#10b981" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="drop-shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
                 </svg>
             </div>
             </div>
@@ -150,7 +150,7 @@ const StockMarketWidget: React.FC = () => {
                     </div>
                     <div className="mt-2 flex items-baseline gap-2 md:gap-4">
                         <span className="text-xl md:text-3xl font-mono font-bold text-gray-300">{competitorPrice.toFixed(2)} €</span>
-                        <span className={`flex items-center text-xs md:text-sm font-bold ${isCompetitorUp ? 'text-orange-400' : 'text-red-500'}`}>
+                        <span className={`flex items-center text-xs md:text-sm font-bold ${isCompetitorUp ? 'text-emerald-400' : 'text-red-500'}`}>
                             {isCompetitorUp ? <TrendingUp className="h-3 w-3 md:h-4 md:w-4 mr-1"/> : <TrendingDown className="h-3 w-3 md:h-4 md:w-4 mr-1"/>}
                             {Math.abs(competitorChange).toFixed(2)} ({((competitorChange / failingBank.price) * 100).toFixed(2)}%)
                         </span>
@@ -215,7 +215,7 @@ const StockMarketWidget: React.FC = () => {
                     </div>
                     <div className="text-right whitespace-nowrap pl-2">
                        <div className="text-white font-mono text-sm">{stock.price.toFixed(2)}</div>
-                       <div className={`text-[10px] font-bold ${stock.trend === 'up' ? 'text-orange-500' : 'text-red-500'}`}>
+                       <div className={`text-[10px] font-bold ${stock.trend === 'up' ? 'text-emerald-400' : 'text-red-500'}`}>
                           {stock.trend === 'up' ? '+' : ''}{stock.change.toFixed(2)}%
                        </div>
                     </div>
@@ -423,7 +423,7 @@ const SavingsGlobalRankingWidget: React.FC = () => {
                                     <div className={`font-mono font-bold text-xs md:text-sm ${isNova ? 'text-orange-400' : 'text-white'}`}>
                                         {company.price.toFixed(2)} $
                                     </div>
-                                    <div className={`text-[10px] font-bold flex items-center justify-end ${company.change >= 0 ? 'text-orange-500' : 'text-red-500'}`}>
+                                    <div className={`text-[10px] font-bold flex items-center justify-end ${company.change >= 0 ? 'text-emerald-400' : 'text-red-500'}`}>
                                         {company.change >= 0 ? <TrendingUp className="h-3 w-3 mr-1"/> : <TrendingDown className="h-3 w-3 mr-1"/>}
                                         {Math.abs(company.change).toFixed(2)}%
                                     </div>
@@ -1711,7 +1711,7 @@ const UserDashboard: React.FC = () => {
                       <div key={transaction.id} className="bg-slate-800/50 p-3 md:p-4 rounded-xl flex justify-between items-center hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-700 animate-fade-in-up">
                         <div className="flex items-center gap-3 md:gap-4">
                           <div className={`h-8 w-8 md:h-10 md:w-10 rounded-full flex items-center justify-center shadow-inner shrink-0 ${
-                              isCredit ? 'bg-orange-500/20 text-orange-400' : 'bg-slate-700 text-white'
+                              isCredit ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-700 text-white'
                           }`}>
                             {isCredit ? <ArrowDownLeft className="h-4 w-4 md:h-5 md:w-5" /> : <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5" />}
                           </div>
@@ -1723,11 +1723,11 @@ const UserDashboard: React.FC = () => {
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className={`font-bold text-sm md:text-lg ${isCredit ? 'text-orange-500' : 'text-white'}`}>
+                          <div className={`font-bold text-sm md:text-lg ${isCredit ? 'text-emerald-400' : 'text-white'}`}>
                               {isCredit ? '+' : '-'} {transaction.amount.toLocaleString('es-ES', { minimumFractionDigits: 2 })} {CURRENCY}
                           </div>
                           <div className={`text-[10px] font-bold uppercase tracking-wider ${
-                            transaction.status === 'COMPLETED' ? 'text-orange-500' : 'text-yellow-500'
+                            transaction.status === 'COMPLETED' ? 'text-emerald-400' : 'text-yellow-500'
                           }`}>
                             {transaction.status === 'COMPLETED' ? translations.completed : transaction.status === 'PENDING' ? translations.pending : translations.failed}
                           </div>

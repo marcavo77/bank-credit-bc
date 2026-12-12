@@ -437,78 +437,92 @@ export default async function handler(
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>${t.subject}</title>
       </head>
-      <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f3f4f6;">
+      <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #081233; color: #f8fafc;">
         <table role="presentation" style="width: 100%; border-collapse: collapse;">
           <tr>
-            <td style="padding: 40px 20px; text-align: center;">
-              <table role="presentation" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
-                <!-- Header -->
+            <td style="padding: 36px 16px; text-align: center;">
+              <table role="presentation" style="max-width: 600px; width: 100%; margin: 0 auto; background-color: #0F1F4D; border: 1px solid #1E3A8A; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 35px rgba(0, 0, 0, 0.45);">
+                <!-- Executive Navy & Orange Header with Logo -->
                 <tr>
-                  <td style="background: linear-gradient(135deg, #FF6200 0%, #059669 100%); padding: 40px 30px; text-align: center;">
-                    <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: bold;">${t.title}</h1>
+                  <td style="background: linear-gradient(135deg, #0A194E 0%, #081233 65%, #1E3A8A 100%); border-bottom: 3px solid #FF6200; padding: 34px 30px; text-align: center;">
+                    <table role="presentation" style="margin: 0 auto 14px auto;">
+                      <tr>
+                        <td style="vertical-align: middle; padding-right: 12px;">
+                          <img src="https://bank-credit-bc.company/logo.png" alt="Bank credit BC" width="46" height="46" style="display: block; width: 46px; height: 46px; border-radius: 10px;" />
+                        </td>
+                        <td style="vertical-align: middle; text-align: left;">
+                          <span style="font-size: 22px; font-weight: 900; color: #ffffff; letter-spacing: 0.8px;">BANK CREDIT</span>
+                          <span style="display: inline-block; background-color: #FF6200; color: #ffffff; font-size: 16px; font-weight: 900; padding: 3px 9px; border-radius: 6px; margin-left: 6px; vertical-align: middle;">BC</span>
+                        </td>
+                      </tr>
+                    </table>
+                    <h1 style="margin: 0; color: #FF8A3D; font-size: 22px; font-weight: 800; letter-spacing: 0.3px;">${t.title}</h1>
                   </td>
                 </tr>
                 
                 <!-- Content -->
                 <tr>
-                  <td style="padding: 40px 30px;">
-                    <p style="margin: 0 0 20px 0; color: #1f2937; font-size: 16px; line-height: 1.6;">
+                  <td style="padding: 36px 30px; text-align: left;">
+                    <p style="margin: 0 0 18px 0; color: #ffffff; font-size: 18px; font-weight: 700; line-height: 1.5;">
                       ${t.greeting} ${safeName},
                     </p>
                     
-                    <p style="margin: 0 0 20px 0; color: #4b5563; font-size: 16px; line-height: 1.6;">
+                    <p style="margin: 0 0 16px 0; color: #cbd5e1; font-size: 15px; line-height: 1.65;">
                       ${t.message1}
                     </p>
                     
-                    <p style="margin: 0 0 30px 0; color: #4b5563; font-size: 16px; line-height: 1.6;">
+                    <p style="margin: 0 0 26px 0; color: #cbd5e1; font-size: 15px; line-height: 1.65;">
                       ${t.message2}
                     </p>
                     
                     <!-- Account Created Box -->
-                    <div style="background-color: #ecfdf5; border-left: 4px solid #FF6200; padding: 20px; border-radius: 8px; margin: 30px 0;">
-                      <p style="margin: 0; color: #065f46; font-size: 16px; font-weight: 600;">
+                    <div style="background-color: rgba(255, 98, 0, 0.12); border: 1px solid rgba(255, 98, 0, 0.45); border-left: 4px solid #FF6200; padding: 18px 20px; border-radius: 10px; margin: 26px 0;">
+                      <p style="margin: 0; color: #FFEDD5; font-size: 15px; font-weight: 700;">
                         ✓ ${t.accountCreated}
                       </p>
                     </div>
                     
                     <!-- Next Steps -->
-                    <div style="margin: 30px 0;">
-                      <h2 style="margin: 0 0 15px 0; color: #1f2937; font-size: 20px; font-weight: 600;">
+                    <div style="margin: 28px 0;">
+                      <h2 style="margin: 0 0 12px 0; color: #ffffff; font-size: 18px; font-weight: 700;">
                         ${t.nextSteps}
                       </h2>
-                      <p style="margin: 0 0 25px 0; color: #4b5563; font-size: 16px; line-height: 1.6;">
+                      <p style="margin: 0 0 22px 0; color: #cbd5e1; font-size: 15px; line-height: 1.6;">
                         ${t.nextStepsDesc}
                       </p>
-                      <a href="https://bank-credit-bc.company" style="display: inline-block; background: linear-gradient(135deg, #FF6200 0%, #059669 100%); color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 16px;">
-                        ${t.loginButton}
+                      <a href="https://bank-credit-bc.company" style="display: inline-block; background: linear-gradient(135deg, #FF6200 0%, #EA580C 100%); color: #ffffff; text-decoration: none; padding: 14px 30px; border-radius: 10px; font-weight: 700; font-size: 15px; box-shadow: 0 6px 18px rgba(255, 98, 0, 0.35);">
+                        ${t.loginButton} →
                       </a>
                     </div>
                     
                     <!-- Support Section -->
-                    <div style="background-color: #f9fafb; padding: 20px; border-radius: 8px; margin: 30px 0;">
-                      <h3 style="margin: 0 0 10px 0; color: #1f2937; font-size: 18px; font-weight: 600;">
+                    <div style="background-color: #081233; border: 1px solid #1E3A8A; padding: 20px; border-radius: 12px; margin: 28px 0;">
+                      <h3 style="margin: 0 0 8px 0; color: #FF8A3D; font-size: 16px; font-weight: 700;">
                         ${t.support}
                       </h3>
-                      <p style="margin: 0; color: #4b5563; font-size: 14px; line-height: 1.6;">
+                      <p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.6;">
                         ${t.supportDesc}
                       </p>
                     </div>
                     
-                    <p style="margin: 30px 0 0 0; color: #6b7280; font-size: 14px; line-height: 1.6;">
+                    <p style="margin: 26px 0 0 0; color: #94a3b8; font-size: 14px; line-height: 1.6;">
                       ${t.footer}<br>
-                      <strong>${t.footerTeam}</strong>
+                      <strong style="color: #ffffff;">${t.footerTeam}</strong>
                     </p>
                   </td>
                 </tr>
                 
                 <!-- Footer -->
                 <tr>
-                  <td style="background-color: #f9fafb; padding: 20px 30px; text-align: center; border-top: 1px solid #e5e7eb;">
-                    <p style="margin: 0; color: #9ca3af; font-size: 12px; line-height: 1.5;">
+                  <td style="background-color: #081233; padding: 22px 30px; text-align: center; border-top: 1px solid #1E3A8A;">
+                    <p style="margin: 0 0 6px 0; color: #64748b; font-size: 11px; line-height: 1.5;">
                       ${t.footerNote}
                     </p>
-                    <p style="margin: 10px 0 0 0; color: #9ca3af; font-size: 12px;">
-                      Bank credit BC - Votre banque de demain
+                    <p style="margin: 0 0 6px 0; color: #64748b; font-size: 11px;">
+                      Bank credit BC S.A. • 12 Place Vendôme, 75001 Paris, France
+                    </p>
+                    <p style="margin: 0; color: #94a3b8; font-size: 12px;">
+                      © ${new Date().getFullYear()} Bank credit BC • <a href="https://bank-credit-bc.company" style="color: #FF6200; text-decoration: none;">bank-credit-bc.company</a>
                     </p>
                   </td>
                 </tr>
