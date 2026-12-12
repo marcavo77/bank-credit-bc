@@ -235,7 +235,7 @@ class NotificationService {
   public showPushNotification({
     title,
     body,
-    icon = '/apple-touch-icon.svg',
+    icon = '/logo.png',
     tag = 'bankcreditbc-chat',
     userId,
     onClick
