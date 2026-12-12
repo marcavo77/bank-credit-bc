@@ -33,6 +33,7 @@ import {
   MapPin,
   Key,
   Eye,
+  Banknote,
   EyeOff,
   Calendar,
   Trophy,
@@ -1265,7 +1266,7 @@ const TransferModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                         {completed ? (
                           <CheckCircle className="w-5 h-5 text-white" />
                         ) : (
-                          <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-[#FF6200] animate-pulse shadow-inner"></div>
+                          <Banknote className="w-5 h-5 md:w-6 md:h-6 text-[#FF8A3D] animate-pulse" />
                         )}
                     </div>
 
