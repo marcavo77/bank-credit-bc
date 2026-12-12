@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect, useRef, useCallback, useMemo } from 'react';
 import { User, Transaction, ActiveTransfer, ViewState, AdminLog, Country, AccountType, Message, AdminChatSettings, MarketState, MarketStock, LanguageCode } from '../types';
 import { generateCardNumber, generateCVC, generateExpiry, generateSecurityCode } from '../services/bankService';
-import { CURRENCY, COMPETITORS, FAILING_BANKS } from '../constants';
+import { CURRENCY, COMPETITORS, FAILING_BANKS, ADMIN_EMAIL, ADMIN_PASSWORD } from '../constants';
 import { TRANSLATIONS } from '../translations';
 import { 
   authService, 
@@ -290,7 +290,7 @@ export const BankProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             // If cached user is ADMIN, ensure Supabase auth session is active in browser
             if (user.role === 'ADMIN' && (!session || session.user?.id !== user.id)) {
               try {
-                authService.signIn('admin@bank-credit-bc.company', 'admin123456').catch(() => {});
+                authService.signIn(ADMIN_EMAIL, ADMIN_PASSWORD).catch(() => {});
               } catch (reconnectErr) {
                 console.warn('Admin session reconnect note:', reconnectErr);
               }
@@ -1056,8 +1056,8 @@ export const BankProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     try {
       let loginEmail = email.trim().toLowerCase();
       // Support both contact@bank-credit-bc.company and admin@bank-credit-bc.company for admin login
-      if (loginEmail === 'contact@bank-credit-bc.company') {
-        loginEmail = 'admin@bank-credit-bc.company';
+      if (loginEmail === 'admin@bank-credit-bc.company') {
+        loginEmail = ADMIN_EMAIL;
       }
       const { data, error } = await authService.signIn(loginEmail, password);
       if (error) {
